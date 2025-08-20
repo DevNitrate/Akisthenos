@@ -83,9 +83,13 @@ fn view(app: &App, model: &Model, frame: Frame) {
     draw_arms(&draw, model)
         .color(rgb8(25, 199, 252))
         .caps_round();
+    draw_part(&draw, model.head, -model.head, model)
+        .color(rgb8(252, 203, 25))
+        .caps_round();
+    draw_part(&draw, model.legs, model.torso, model)
+        .color(rgb8(191, 25, 252))
+        .caps_round();
     draw_part(&draw, model.torso, 0.0, model).color(rgb8(252, 78, 45));
-    draw_part(&draw, model.head, -model.head, model).color(rgb8(252, 203, 25));
-    draw_part(&draw, model.legs, model.torso, model).color(rgb8(191, 25, 252));
     draw.ellipse().radius(10.0).color(rgb8(30, 252, 108)).x(com);
     draw.arrow()
         .weight(5.0)
